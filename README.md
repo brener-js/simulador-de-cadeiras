@@ -1,8 +1,8 @@
 <div align="center">
   <img src="assets/brener-head.png" alt="Brener Silva" width="88" />
-  <h1>Simulador de Cadeiras · UFC</h1>
+  <h1>Simulador de Matrícula · UFC</h1>
   <p>
-    Simulador de grade de horários com estética inspirada no Notion para planejar disciplinas de segunda a sexta e identificar conflitos de horário em tempo real.
+    Simulador de matrícula e grade de horários com estética editorial limpa para planejar disciplinas de segunda a sexta e identificar conflitos de horário em tempo real.
   </p>
   <p>
     <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
@@ -16,7 +16,7 @@
 
 ## Sobre o projeto
 
-O **Simulador de Cadeiras · UFC** foi criado para facilitar o planejamento semestral de matrícula. Em uma única tela limpa e responsiva, você adiciona suas disciplinas, alterna entre formatos de carga horária e visualiza instantaneamente qualquer choque na grade semanal.
+O **Simulador de Matrícula · UFC** foi criado para facilitar o planejamento semestral de matrícula. Em uma única tela limpa e responsiva, você adiciona suas disciplinas, alterna entre formatos de carga horária e visualiza instantaneamente qualquer choque na grade semanal.
 
 A identidade visual segue a linguagem editorial estilo **Notion** (papel quente `#FAF8F5`, grid quadriculado sutil, cartões brancos com bordas suaves e etiquetas em tons pastéis), baseada no portfólio de [Brener Silva](https://portfolio-brener-s.vercel.app/).
 

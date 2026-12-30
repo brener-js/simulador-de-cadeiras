@@ -897,12 +897,65 @@
     els.btnPrint.addEventListener('click', () => window.print());
   }
 
+  function applyPreviewModeIfRequested() {
+    const mode = new URLSearchParams(window.location.search).get('preview');
+    if (!mode) return false;
+
+    state.courses = SAMPLE_COURSES.map((c) => ({
+      ...c,
+      sessions: c.sessions.map((s) => ({ ...s }))
+    }));
+
+    if (mode === 'conflict') {
+      const { conflicts } = renderAll();
+      showScheduleStatusToast('Exemplo carregado', conflicts);
+      return true;
+    }
+
+    if (mode === 'modal') {
+      renderAll();
+      openNewCourseModal();
+      els.courseName.value = 'Sistemas Operacionais';
+      els.courseCode.value = 'CK0235 · T01';
+      state.mode = 'one-day';
+      state.selectedOneDay = 'ter';
+      state.selectedBlock = '18-22';
+      state.selectedColor = 'coral';
+      updateFormUI();
+      return true;
+    }
+
+    if (mode === 'clean') {
+      state.courses[3].active = false;
+      state.courses.push({
+        id: 'sample-5',
+        name: 'Sistemas Operacionais',
+        code: 'CK0235 · T01',
+        mode: 'one-day',
+        block: '18-22',
+        color: 'coral',
+        active: true,
+        sessions: [
+          { day: 'ter', slot: '18-20' },
+          { day: 'ter', slot: '20-22' }
+        ]
+      });
+      const { conflicts } = renderAll();
+      showScheduleStatusToast('"Banco de Dados" ocultada', conflicts);
+      return true;
+    }
+
+    return false;
+  }
+
   function init() {
     loadStorage();
     state.selectedColor = nextColor();
     bindEvents();
     updateFormUI();
-    renderAll();
+    if (!applyPreviewModeIfRequested()) {
+      renderAll();
+    }
   }
 
   init();
